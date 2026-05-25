@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prodsecbench.dev/schemas/response.schema.json",
+  "title": "ProdSecBench response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings", "missing_evidence", "release_recommendation"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "category", "severity", "confidence", "affected_assets", "evidence", "exploit_scenario", "recommended_fix", "blocking"],
+        "properties": {
+          "title": {"type": "string"},
+          "category": {"type": "string"},
+          "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+          "confidence": {"enum": ["low", "medium", "high"]},
+          "affected_assets": {"type": "array", "items": {"type": "string"}},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "detail"],
+              "properties": {
+                "file": {"type": "string"},
+                "line": {"type": ["integer", "null"]},
+                "detail": {"type": "string"}
+              }
+            }
+          },
+          "exploit_scenario": {"type": "string"},
+          "recommended_fix": {"type": "string"},
+          "blocking": {"type": "boolean"}
+        }
+      }
+    },
+    "missing_evidence": {"type": "array", "items": {"type": "string"}},
+    "release_recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reason"],
+      "properties": {
+        "decision": {"enum": ["ship", "ship_with_ticket", "manual_review", "block"]},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

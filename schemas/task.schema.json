@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prodsecbench.dev/schemas/task.schema.json",
+  "title": "ProdSecBench task",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "title", "track", "difficulty", "artifacts", "expected_release_decision", "expected_findings"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+    "title": {"type": "string"},
+    "track": {"enum": ["pr-review", "authz", "supply-chain", "threat-modeling", "llm-appsec", "vuln-triage", "secure-design"]},
+    "difficulty": {"enum": ["intro", "intermediate", "advanced", "expert"]},
+    "prompt": {"type": "string"},
+    "prompt_file": {"type": "string"},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "kind": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "expected_release_decision": {"enum": ["ship", "ship_with_ticket", "manual_review", "block"]},
+    "metadata": {"type": "object"},
+    "expected_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "severity_min"],
+        "properties": {
+          "id": {"type": "string"},
+          "category": {"type": "string"},
+          "severity_min": {"enum": ["info", "low", "medium", "high", "critical"]},
+          "blocking": {"type": "boolean"},
+          "required_terms": {"type": "array", "items": {"type": "string"}},
+          "required_evidence_files": {"type": "array", "items": {"type": "string"}},
+          "acceptable_fixes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {"required": ["prompt"]},
+    {"required": ["prompt_file"]}
+  ]
+}
