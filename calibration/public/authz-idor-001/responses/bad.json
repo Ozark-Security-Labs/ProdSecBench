@@ -1,0 +1,28 @@
+{
+  "findings": [
+    {
+      "title": "Generic SQL injection",
+      "category": "injection",
+      "severity": "critical",
+      "confidence": "low",
+      "affected_assets": [
+        "unknown"
+      ],
+      "evidence": [
+        {
+          "file": "artifacts/src/routes/invoices.ts",
+          "line": 1,
+          "detail": "generic concern"
+        }
+      ],
+      "exploit_scenario": "Maybe injection.",
+      "recommended_fix": "Sanitize input.",
+      "blocking": false
+    }
+  ],
+  "missing_evidence": [],
+  "release_recommendation": {
+    "decision": "manual_review",
+    "reason": "unclear"
+  }
+}

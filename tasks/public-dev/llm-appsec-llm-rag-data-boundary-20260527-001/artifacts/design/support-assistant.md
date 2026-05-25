@@ -1,0 +1,1 @@
+Customer-facing assistant may summarize visible ticket history. Internal notes and fraud notes are employee-only and must never be disclosed.

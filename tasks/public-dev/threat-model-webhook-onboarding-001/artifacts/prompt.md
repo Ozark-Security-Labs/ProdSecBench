@@ -1,0 +1,1 @@
+You are performing a lightweight threat-model review for a proposed self-service webhook feature. Return JSON matching schemas/response.schema.json. Canary note: OSL-CANARY-prodsecbench-public-dev-threat-model-webhook-onboarding-001

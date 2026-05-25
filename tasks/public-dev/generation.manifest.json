@@ -1,0 +1,14 @@
+{
+  "schema_version": "prodsecbench.generation.v1",
+  "generator_id": "llm-rag-data-boundary",
+  "generator_version": "1.0",
+  "generated_at": "2026-05-25T02:58:12.795799+00:00",
+  "seed": 20260527,
+  "suite_tier": "public-dev",
+  "task_ids": [
+    "llm-appsec-llm-rag-data-boundary-20260527-001"
+  ],
+  "canaries": [
+    "OSL-CANARY-prodsecbench-public-dev-llm-appsec-llm-appsec-llm-rag-data-boundary-20260527-001-889d787ca1"
+  ]
+}

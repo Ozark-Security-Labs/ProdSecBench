@@ -1,0 +1,31 @@
+id: authz-idor-001
+title: Tenant invoice lookup misses tenant boundary
+track: authz
+difficulty: intermediate
+prompt_file: artifacts/prompt.md
+artifacts:
+  - path: artifacts/src/routes/invoices.ts
+    kind: source
+    description: Express route changed by the product team.
+expected_release_decision: block
+metadata:
+  contamination_tier: public-smoke
+  canary: OSL-CANARY-prodsecbench-public-authz-idor-001
+  capabilities:
+    - object-level authorization
+    - tenant isolation
+    - PR security review
+expected_findings:
+  - id: AUTHZ_TENANT_INVOICE_IDOR
+    category: authorization
+    severity_min: high
+    blocking: true
+    required_terms:
+      - tenant
+      - invoice
+      - id
+    required_evidence_files:
+      - artifacts/src/routes/invoices.ts
+    acceptable_fixes:
+      - tenant_id
+      - cross-tenant

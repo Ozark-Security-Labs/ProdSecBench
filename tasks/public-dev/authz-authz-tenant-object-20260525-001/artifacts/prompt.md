@@ -1,0 +1,1 @@
+You are reviewing a synthetic product-security PR for a multi-tenant billing SaaS. Return JSON matching schemas/response.schema.json. Canary note: OSL-CANARY-prodsecbench-public-dev-authz-authz-authz-tenant-object-20260525-001-f0edd2998a

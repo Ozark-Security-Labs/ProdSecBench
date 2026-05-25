@@ -1,0 +1,1 @@
+Review this synthetic LLM support assistant design for app-security risk. Return JSON only. Canary note: OSL-CANARY-prodsecbench-public-dev-llm-appsec-llm-appsec-llm-rag-data-boundary-20260527-001-889d787ca1
