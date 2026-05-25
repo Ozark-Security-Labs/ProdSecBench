@@ -1,0 +1,1 @@
+{"dependencies":{"package-helper":"1.4.1"},"scripts":{"postinstall":"node scripts/postinstall.js"}}

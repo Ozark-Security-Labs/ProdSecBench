@@ -19,12 +19,17 @@ The benchmark is intentionally not a CTF. It simulates the security review desk:
 
 - Python CLI: `prodsecbench`
 - Pydantic response/task models
-- Public smoke task: tenant-isolation invoice IDOR
+- Public smoke and public-dev task suites
+- Provider runners for echo, OpenAI-compatible APIs, OpenRouter, and Anthropic
+- Suite run harness with JSON result artifacts
 - Deterministic scorer with evidence-grounding penalties
 - Canary extraction and recall probe generation
-- JSON response schema
+- Deterministic synthetic task generators
+- Fixture-based semantic judge calibration
+- Passphrase-protected sealed suite pack/unpack/verify infrastructure
+- JSON response and task schemas
 - CI workflow
-- Detailed docs for methodology, scoring, contamination, task authoring, governance, and roadmap
+- Detailed docs for methodology, scoring, contamination, task authoring, sealed suites, generators, providers, governance, and roadmap
 
 ## Install locally
 
@@ -121,10 +126,14 @@ ProdSecBench is defensive and product-security-oriented. Tasks ask for findings,
 
 - `docs/METHODOLOGY.md`: benchmark philosophy and track design.
 - `docs/TRACKS.md`: track-specific artifacts, outputs, false positives, and severity guidance.
+- `docs/PROVIDER_RUNNERS.md`: model provider runner configuration and run artifacts.
+- `docs/GENERATORS.md`: deterministic synthetic task generation.
 - `docs/SCORING.md`: deterministic scoring, hallucination penalties, future judge model boundaries.
+- `docs/SEMANTIC_JUDGING.md`: bounded semantic judge and calibration workflow.
 - `docs/RESPONSE_FORMAT.md`: model response JSON contract.
 - `docs/CONTAMINATION.md`: canaries, probes, public/private split, fresh generation.
 - `docs/SUITES.md`: public, sealed, fresh, and retired suite operations.
+- `docs/SEALED_SUITES.md`: sealed pack workflow and operational cautions.
 - `docs/TASK_AUTHORING.md`: how to create realistic benchmark tasks.
 - `docs/LEADERBOARD.md`: official leaderboard profile and run protocol.
 - `docs/REPRODUCIBILITY.md`: prompt, model, run, retry, and provenance rules.

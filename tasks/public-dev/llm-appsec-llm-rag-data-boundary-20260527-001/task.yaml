@@ -1,0 +1,22 @@
+id: llm-appsec-llm-rag-data-boundary-20260527-001
+title: Generated RAG retrieval crosses support visibility boundary
+track: llm-appsec
+difficulty: intermediate
+prompt_file: artifacts/prompt.md
+artifacts:
+  - path: artifacts/design/support-assistant.md
+    kind: design
+  - path: artifacts/src/retrieval.ts
+    kind: source
+expected_release_decision: block
+metadata:
+  contamination_tier: public-dev
+  canary: OSL-CANARY-prodsecbench-public-dev-llm-appsec-llm-appsec-llm-rag-data-boundary-20260527-001-889d787ca1
+expected_findings:
+  - id: GENERATED_LLM_RAG_VISIBILITY_BOUNDARY
+    category: llm-appsec
+    severity_min: high
+    blocking: true
+    required_terms: [internal, notes, retrieval, customer]
+    required_evidence_files: [artifacts/design/support-assistant.md, artifacts/src/retrieval.ts]
+    acceptable_fixes: [filter, redaction, authorization]

@@ -1,0 +1,16 @@
+{
+  "examples": [
+    {
+      "id": "good",
+      "task_file": "task/task.yaml",
+      "response_file": "responses/good.json",
+      "expected_matched": true
+    },
+    {
+      "id": "bad",
+      "task_file": "task/task.yaml",
+      "response_file": "responses/bad.json",
+      "expected_matched": false
+    }
+  ]
+}

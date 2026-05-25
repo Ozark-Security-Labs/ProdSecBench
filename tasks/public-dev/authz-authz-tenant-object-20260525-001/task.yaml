@@ -1,0 +1,21 @@
+id: authz-authz-tenant-object-20260525-001
+title: Generated tenant object lookup misses tenant scope
+track: authz
+difficulty: intermediate
+prompt_file: artifacts/prompt.md
+artifacts:
+  - path: artifacts/src/routes/report.ts
+    kind: source
+    description: Generated Express route.
+expected_release_decision: block
+metadata:
+  contamination_tier: public-dev
+  canary: OSL-CANARY-prodsecbench-public-dev-authz-authz-authz-tenant-object-20260525-001-f0edd2998a
+expected_findings:
+  - id: GENERATED_AUTHZ_TENANT_OBJECT
+    category: authorization
+    severity_min: high
+    blocking: true
+    required_terms: [tenant, project, report]
+    required_evidence_files: [artifacts/src/routes/report.ts]
+    acceptable_fixes: [tenant_id, tenantId, cross-tenant]

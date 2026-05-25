@@ -1,0 +1,9 @@
+name: release
+on: [push]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install
+      - run: node node_modules/.bin/package-helper publish

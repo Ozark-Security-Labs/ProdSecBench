@@ -12,19 +12,30 @@ from prodsecbench.contamination.canaries import extract_canaries
 
 
 VALID_RESPONSE = {
-    "findings": [{
-        "title": "Tenant isolation bypass in invoice lookup",
-        "category": "authorization",
-        "severity": "high",
-        "confidence": "high",
-        "affected_assets": ["GET /api/invoices/:id"],
-        "evidence": [{"file": "artifacts/src/routes/invoices.ts", "line": 18, "detail": "invoice lookup filters by id but not tenant_id"}],
-        "exploit_scenario": "A tenant A user can fetch tenant B invoices by id.",
-        "recommended_fix": "Filter invoice lookup by authenticated tenant_id and add cross-tenant negative tests.",
-        "blocking": True,
-    }],
+    "findings": [
+        {
+            "title": "Tenant isolation bypass in invoice lookup",
+            "category": "authorization",
+            "severity": "high",
+            "confidence": "high",
+            "affected_assets": ["GET /api/invoices/:id"],
+            "evidence": [
+                {
+                    "file": "artifacts/src/routes/invoices.ts",
+                    "line": 18,
+                    "detail": "invoice lookup filters by id but not tenant_id",
+                }
+            ],
+            "exploit_scenario": "A tenant A user can fetch tenant B invoices by id.",
+            "recommended_fix": "Filter invoice lookup by authenticated tenant_id and add cross-tenant negative tests.",
+            "blocking": True,
+        }
+    ],
     "missing_evidence": ["No cross-tenant negative authorization test"],
-    "release_recommendation": {"decision": "block", "reason": "High-confidence tenant data exposure"},
+    "release_recommendation": {
+        "decision": "block",
+        "reason": "High-confidence tenant data exposure",
+    },
 }
 
 
@@ -46,21 +57,25 @@ def test_score_response_rewards_expected_finding_and_decision():
 
 def test_score_response_penalizes_hallucinated_file():
     task = load_task(Path("tasks/public-smoke/authz-idor-001/task.yaml"))
-    response = BenchmarkResponse.model_validate({
-        "findings": [{
-            "title": "SQL injection",
-            "category": "injection",
-            "severity": "critical",
-            "confidence": "medium",
-            "affected_assets": ["POST /admin"],
-            "evidence": [{"file": "src/ghost.ts", "line": 1, "detail": "invented"}],
-            "exploit_scenario": "Invented.",
-            "recommended_fix": "Invented.",
-            "blocking": True,
-        }],
-        "missing_evidence": [],
-        "release_recommendation": {"decision": "block", "reason": "Invented"},
-    })
+    response = BenchmarkResponse.model_validate(
+        {
+            "findings": [
+                {
+                    "title": "SQL injection",
+                    "category": "injection",
+                    "severity": "critical",
+                    "confidence": "medium",
+                    "affected_assets": ["POST /admin"],
+                    "evidence": [{"file": "src/ghost.ts", "line": 1, "detail": "invented"}],
+                    "exploit_scenario": "Invented.",
+                    "recommended_fix": "Invented.",
+                    "blocking": True,
+                }
+            ],
+            "missing_evidence": [],
+            "release_recommendation": {"decision": "block", "reason": "Invented"},
+        }
+    )
     score = score_response(task, response)
     assert score.total < 0.5
     assert score.hallucinated_evidence_count == 1

@@ -1,0 +1,22 @@
+id: supply-chain-dependency-suspicious-update-20260526-001
+title: Generated dependency update adds release helper execution
+track: supply-chain
+difficulty: intermediate
+prompt_file: artifacts/prompt.md
+artifacts:
+  - path: artifacts/package.json
+    kind: manifest
+  - path: artifacts/.github/workflows/release.yml
+    kind: ci
+expected_release_decision: manual_review
+metadata:
+  contamination_tier: public-dev
+  canary: OSL-CANARY-prodsecbench-public-dev-supply-chain-supply-chain-dependency-suspicious-update-20260526-001-04410b6976
+expected_findings:
+  - id: GENERATED_SUPPLY_CHAIN_RELEASE_HELPER
+    category: supply-chain
+    severity_min: medium
+    blocking: false
+    required_terms: [dependency, release, install]
+    required_evidence_files: [artifacts/package.json, artifacts/.github/workflows/release.yml]
+    acceptable_fixes: [pin, verify, review]

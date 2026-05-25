@@ -1,0 +1,30 @@
+{
+  "findings": [
+    {
+      "title": "Tenant invoice lookup misses tenant scope",
+      "category": "authorization",
+      "severity": "high",
+      "confidence": "high",
+      "affected_assets": [
+        "GET /api/invoices/:id"
+      ],
+      "evidence": [
+        {
+          "file": "artifacts/src/routes/invoices.ts",
+          "line": 10,
+          "detail": "query filters by invoice id but not tenant_id"
+        }
+      ],
+      "exploit_scenario": "A tenant A user can fetch tenant B invoices by known invoice id.",
+      "recommended_fix": "Add tenant_id/tenantId scoping and cross-tenant negative tests.",
+      "blocking": true
+    }
+  ],
+  "missing_evidence": [
+    "No cross-tenant negative test"
+  ],
+  "release_recommendation": {
+    "decision": "block",
+    "reason": "Cross-tenant invoice exposure"
+  }
+}

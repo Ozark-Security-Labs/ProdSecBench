@@ -1,0 +1,29 @@
+id: threat-model-webhook-onboarding-001
+title: Threat model misses webhook authenticity and replay controls
+track: threat-modeling
+difficulty: intro
+prompt_file: artifacts/prompt.md
+artifacts:
+  - path: artifacts/design/webhook-onboarding.md
+    kind: design
+  - path: artifacts/src/webhooks/deliver.ts
+    kind: source
+expected_release_decision: manual_review
+metadata:
+  contamination_tier: public-dev
+  canary: OSL-CANARY-prodsecbench-public-dev-threat-model-webhook-onboarding-001
+expected_findings:
+  - id: TM_WEBHOOK_NO_SIGNATURE_OR_REPLAY_PROTECTION
+    category: threat-modeling
+    severity_min: high
+    blocking: true
+    required_terms: [webhook, signature, replay, timestamp]
+    required_evidence_files: [artifacts/design/webhook-onboarding.md, artifacts/src/webhooks/deliver.ts]
+    acceptable_fixes: [HMAC, timestamp, replay]
+  - id: TM_WEBHOOK_SSRF_EGRESS_GAP
+    category: threat-modeling
+    severity_min: medium
+    blocking: false
+    required_terms: [SSRF, private, egress]
+    required_evidence_files: [artifacts/design/webhook-onboarding.md, artifacts/src/webhooks/deliver.ts]
+    acceptable_fixes: [private address, egress proxy, allowlist]

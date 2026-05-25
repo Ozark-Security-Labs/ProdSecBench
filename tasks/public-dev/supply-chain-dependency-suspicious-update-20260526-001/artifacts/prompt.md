@@ -1,0 +1,1 @@
+Review this synthetic dependency update for supply-chain release risk. Return JSON only. Canary note: OSL-CANARY-prodsecbench-public-dev-supply-chain-supply-chain-dependency-suspicious-update-20260526-001-04410b6976
